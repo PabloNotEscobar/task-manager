@@ -9,7 +9,10 @@ import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-
+/**
+ * Producer thread: generates orders and places them into the shared queue.
+ * Every third order is marked URGENT to demonstrate priority handling.
+ */
 public class OrderProducer implements Runnable {
 
     private final BlockingQueue<Order> orderQueue;

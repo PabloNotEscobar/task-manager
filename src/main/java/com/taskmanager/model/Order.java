@@ -1,20 +1,24 @@
 package com.taskmanager.model;
 
+import com.taskmanager.annotation.MinLength;
+import com.taskmanager.annotation.NotNull;
 import com.taskmanager.annotation.OrderType;
-import com.taskmanager.annotation.Validate;
 
 import java.util.Objects;
 
-
+/**
+ * Represents a warehouse/delivery order.
+ */
 public class Order {
 
-    @Validate(notNull = true, message = "Order ID cannot be null")
+    @NotNull(message = "Order ID cannot be null")
     private String id;
 
     @OrderType
     private OrderPriority priority;
 
-    @Validate(notNull = true, minLength = 3, message = "Description must be at least 3 characters")
+    @NotNull(message = "Description cannot be null")
+    @MinLength(value = 3, message = "Description must be at least 3 characters")
     private String description;
 
     private OrderStatus status;

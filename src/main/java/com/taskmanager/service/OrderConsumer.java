@@ -10,12 +10,15 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-
+/**
+ * Consumer thread: polls the shared queue and processes each order.
+ * URGENT orders are processed faster than NORMAL ones.
+ */
 public class OrderConsumer implements Runnable {
 
-    private static final int URGENT_DELAY_MS = 150;
-    private static final int NORMAL_DELAY_MS = 300;
-    private static final int POLL_TIMEOUT_MS = 200;
+    private static final int URGENT_DELAY_MS  = 150;
+    private static final int NORMAL_DELAY_MS  = 300;
+    private static final int POLL_TIMEOUT_MS  = 200;
 
     private final BlockingQueue<Order> orderQueue;
     private final ConcurrentHashMap<String, Order> processedOrders;

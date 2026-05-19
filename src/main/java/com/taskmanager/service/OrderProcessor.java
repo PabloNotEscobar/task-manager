@@ -10,11 +10,14 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-
+/**
+ * Orchestrates the order processing pipeline.
+ * Starts one Producer and two Consumer threads via an ExecutorService.
+ */
 public class OrderProcessor {
 
-    private static final int CONSUMER_COUNT = 2;
-    private static final int TOTAL_ORDERS = 10;
+    private static final int CONSUMER_COUNT   = 2;
+    private static final int TOTAL_ORDERS     = 10;
     private static final int SHUTDOWN_TIMEOUT = 30;
 
     private final BlockingQueue<Order> orderQueue;
@@ -23,12 +26,14 @@ public class OrderProcessor {
     private ExecutorService executorService;
 
     public OrderProcessor() {
-        this.orderQueue = new LinkedBlockingQueue<>();
-        this.processedOrders = new ConcurrentHashMap<>();
+        this.orderQueue       = new LinkedBlockingQueue<>();
+        this.processedOrders  = new ConcurrentHashMap<>();
         this.producerFinished = new AtomicBoolean(false);
     }
 
-
+    /**
+     * Submits the producer and consumers to the thread pool and starts processing.
+     */
     public void start() {
         executorService = Executors.newFixedThreadPool(CONSUMER_COUNT + 1);
 
@@ -43,7 +48,11 @@ public class OrderProcessor {
         executorService.shutdown();
     }
 
-
+    /**
+     * Waits for all threads to finish and prints a summary.
+     *
+     * @throws InterruptedException if the current thread is interrupted while waiting
+     */
     public void awaitCompletion() throws InterruptedException {
         if (executorService != null) {
             boolean finished = executorService.awaitTermination(SHUTDOWN_TIMEOUT, TimeUnit.SECONDS);
